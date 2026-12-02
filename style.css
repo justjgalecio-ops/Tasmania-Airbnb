@@ -1,0 +1,36 @@
+
+.stApp {
+    background: #FAFAFA;
+}
+
+[data-testid="stSidebar"] {
+    background: #fce3e3;
+    border-right: 1px solid #DDDDDD;
+}
+
+[data-testid="stSidebar"] > div:first-child {
+    padding-top: 1.5rem;
+}
+
+.block-container {
+    padding-top: 2rem;
+    max-width: 1250px;
+}
+
+h1, h2, h3 {
+    color: #333333;
+    font-weight: 550;
+}
+
+.placeholder {
+    border: 1px dashed #BDBDBD;
+    background: #FFFFFF;
+    color: #777777;
+    padding: 28px;
+    min-height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-radius: 4px;
+}
