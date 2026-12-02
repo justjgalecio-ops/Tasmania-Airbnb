@@ -6,3 +6,4 @@ joblib
 duckdb
 pyarrow
 matplotlib
+plotly
