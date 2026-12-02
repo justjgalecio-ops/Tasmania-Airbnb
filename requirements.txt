@@ -6,4 +6,8 @@ joblib
 duckdb
 pyarrow
 matplotlib
+<<<<<<< HEAD
 plotly
+=======
+plotly
+>>>>>>> 5fb0c3c (Update title and headers)

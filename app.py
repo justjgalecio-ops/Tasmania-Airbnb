@@ -9,9 +9,7 @@ import pandas as pd
 import streamlit as st
 import plotly.express as px
 
-# ============================================================
 # 1. PAGE CONFIGURATION
-# ============================================================
 
 st.set_page_config(
     page_title="Tasmania Airbnb Predictive App",
@@ -53,9 +51,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# ============================================================
 # 2. DATA FILES AND SNAPSHOT LOADING
-# ============================================================
 
 def find_file(candidates):
     for candidate in candidates:
@@ -226,9 +222,7 @@ calendar_max = calendar["date"].max()
 calendar_days = calendar["date"].nunique()
 listing_count = listings["id"].nunique()
 
-# ============================================================
 # 3. PIPELINE ARTIFACT LOADING AND FEATURE PREPARATION
-# ============================================================
 
 @st.cache_resource
 def load_research_models(classifier_path, regressor_path, metadata_path,
@@ -454,9 +448,7 @@ except Exception as exc:
 else:
     model_load_error = None
 
-# ============================================================
 # 4. SIDEBAR NAVIGATION
-# ============================================================
 
 def available_values(df, column):
     if column not in df.columns:
@@ -472,8 +464,8 @@ with st.sidebar:
     st.markdown(
         f"""
         <div style="padding:4px 0 12px 0;">
-            <div style="font-size:32px;font-weight:750;color:{DARK};line-height:1.1;">Airbnb</div>
-            <div style="font-size:25px;font-weight:750;color:{ACCENT};line-height:1.1;">Analytics</div>
+            <div style="font-size:32px;font-weight:750;color:{DARK};line-height:1.1;">ITFE3 Final</div>
+            <div style="font-size:25px;font-weight:750;color:{ACCENT};line-height:1.1;">3A Group 4</div>
             <div style="font-size:11px;color:#555;margin-top:8px;">SUMMER AVAILABILITY PREDICTION</div>
         </div>
         """,
@@ -499,12 +491,10 @@ with st.sidebar:
     else:
         st.write("Date range unavailable")
 
-# ============================================================
 # 5. DASHBOARD
-# ============================================================
 
 if page == "Dashboard":
-    st.title("Airbnb Performance Dashboard")
+    st.title("Airbnb Dashboard")
     st.caption(
         "Tasmania, Australia | Listing characteristics, observed calendar labels, "
         "and research-model predictions"
@@ -618,9 +608,7 @@ if page == "Dashboard":
             p2.metric("Median predicted price", f"A${price_data.median():,.2f}")
             p3.metric("Listings with price predictions", f"{len(price_data):,}")
 
-# ============================================================
 # 6. ML PREDICTION
-# ============================================================
 
 elif page == "ML Prediction":
     st.title("Machine Learning Prediction")
@@ -878,10 +866,7 @@ elif page == "ML Prediction":
         except Exception as exc:
             st.error(f"Prediction failed: {exc}")
 
-
-# ============================================================
 # 7. PROPERTY RECOMMENDATIONS
-# ============================================================
 
 elif page == "Property Recommendations":
     st.title("Property Recommendations")
@@ -1043,9 +1028,7 @@ elif page == "Property Recommendations":
     else:
         st.info("Choose your preferences and select **Find recommended properties**.")
 
-# ============================================================
 # 8. FOOTER
-# ============================================================
 
 st.divider()
 st.caption(
